@@ -92,7 +92,7 @@ setInterval(() => {
 ws.onmessage = ev => {
   const m = JSON.parse(ev.data);
   if (m.type === 'count') { document.getElementById('count').textContent = m.n; return; }
-  if (m.type !== 'state') return;
+  if (m.type !== 'state' || m.kind === 'ext') return;
   if (m.src !== src) { load(m.kind, m.src, m.time, m.playing); return; }
   lock();
   if (Math.abs(getT() - m.time) > 1.5) {
